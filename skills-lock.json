@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "conventional-branch": {
+      "commit": "32c609f7e62b83a6f46a18e5409c6afb44aa100c",
+      "computedHash": "9d5c00d8472dfb9eb3a597ab63bdd244ed31496ee46257eee1d25f780b7fb061",
+      "skillPath": "skills/conventional-branch/SKILL.md",
+      "source": "conventional-branch/conventional-branch",
+      "sourceType": "github"
+    },
+    "conventional-commit-message": {
+      "commit": "c620c95b9d99f723459357e8c0b765e4c356a91f",
+      "computedHash": "ca7c5705c61159b955cd3022f035c839bdded58e06b8641dd875df34e3919a44",
+      "skillPath": "skills/conventional-commit-message/SKILL.md",
+      "source": "conventional-changelog/conventional-changelog",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
