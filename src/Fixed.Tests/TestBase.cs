@@ -1,10 +1,7 @@
 ﻿namespace JK.Fixed.Tests;
 
-public abstract class TestBase
+public abstract class TestBase : SerializationTests<SampleObject>
 {
-    public abstract IEnumerable<string> Serialize(IEnumerable<SampleObject> items);
-    public abstract IEnumerable<SampleObject> Deserialize(IEnumerable<string> lines);
-
     [Fact]
     public void Should_Read_Fixed_Text()
     {
