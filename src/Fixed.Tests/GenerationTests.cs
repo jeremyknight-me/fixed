@@ -17,6 +17,6 @@ public class GenerationTests : TestBase
             .Single();
 
         Assert.Equal("JK.Fixed", attribute.Tool);
-            Assert.False(string.IsNullOrEmpty(attribute.Version));
+        Assert.False(string.IsNullOrEmpty(attribute.Version));
     }
 }
