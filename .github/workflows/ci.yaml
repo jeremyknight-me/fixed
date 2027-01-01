@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'src/**'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'src/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ci:
+    name: CI gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.x'
+
+      - name: Restore
+        run: dotnet restore src/Fixed.slnx
+
+      - name: Build
+        run: dotnet build src/Fixed.slnx --configuration Release --no-restore --warnaserror -p:EnforceCodeStyleInBuild=true
+
+      - name: Lint
+        run: dotnet format src/Fixed.slnx --no-restore --verify-no-changes --severity error
+
+      - name: Test
+        run: dotnet test src/Fixed.slnx --configuration Release --no-build --no-restore
