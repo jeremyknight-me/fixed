@@ -42,6 +42,8 @@ public sealed class FixedSerializerGenerator : IIncrementalGenerator
             sb.AppendLine("using JK.Fixed.Configuration;");
             sb.AppendEmptyLine();
             sb.AppendNamespace(ns);
+            var generatorVersion = typeof(FixedSerializerGenerator).Assembly.GetName().Version?.ToString();
+            sb.AppendLine($"[global::System.CodeDom.Compiler.GeneratedCodeAttribute(\"JK.Fixed\", \"{generatorVersion}\")]");
             sb.AppendLine($"public static class {serializerClassName}");
             sb.AppendOpenCurlyLine(); // start class
             DeserializeMethodHelpers.Generate(sb, props, name);
